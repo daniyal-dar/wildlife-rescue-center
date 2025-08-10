@@ -1,0 +1,3 @@
+Total Animal Rescued: 2
+Released animals: 0
+Remaining: 2

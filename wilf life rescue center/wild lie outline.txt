@@ -1,0 +1,120 @@
+📋 Project Requirements Outline
+Animal Records (max 5 types × 10 animals):
+
+Fields: ID, Type, Rescue Date (D/M/Y), Location, Injury, Health Score, Vet Name, Status (in-treatment, ready, released).
+
+No struct, so you’ll use parallel C‑style arrays:
+e.g. char id[5][10][12]; char type[5][10][10]; int day[5][10]; char location[5][10][20]; ... bool inUse[5][10];
+
+Files:
+
+rescue_animals.txt – registered animals.
+
+treatment_log.txt – daily updates (with date, ID, feeding, meds, therapy, new health, status).
+
+release_log.txt – release events (ID, habitat, release date).
+
+report_monthly.txt – summary stats.
+
+Functions:
+
+registerAnimal()
+
+updateTreatment()
+
+scheduleRelease()
+
+generateReports()
+
+loadAnimalsFromFile()
+
+saveAnimalStatus()
+
+Constraints:
+
+No duplicate IDs.
+
+Health score: 0–100.
+
+Release threshold: ≥ 90.
+
+Max 3 releases/day.
+
+Habitat must match type.
+
+Use pointers for accessing array elements.
+
+2D Arrays & Pointers:
+
+Represent species zones and slots as 2D arrays.
+
+Use pointers (char (*p)[10]) to traverse and process records.
+
+🔍 High-level Algorithm
+1. Load Data at Startup
+text
+Copy
+Edit
+for each species i in 0..4:
+  for each slot j in 0..9:
+    if data exists in rescue_animals.txt:
+      read all fields into arrays[i][j][*]
+      inUse[i][j] = true
+2. registerAnimal()
+Check for first free inUse[i][j] == false.
+
+Input type (map to species index), location, date, etc.
+
+Generate unique ID (check existing IDs across all arrays).
+
+Assign inputs to arrays via pointers.
+
+Mark inUse[i][j] = true.
+
+Append to rescue_animals.txt.
+
+3. updateTreatment()
+Input Animal ID.
+
+Search all arrays for matching ID using pointer loops.
+
+If found:
+
+Input feeding, meds, therapy, new health.
+
+Cap health within 0–100.
+
+Update parallel arrays.
+
+Append update to treatment_log.txt.
+
+If health ≥ 90, set status "Ready".
+
+4. scheduleRelease()
+Input Animal ID.
+
+Find in arrays; check status and date (≥ 90).
+
+Track releases/day via counter in memory (or parse release_log.txt).
+
+Input habitat; validate with animal type.
+
+Input release date.
+
+Update status array to "Released", inUse[i][j] = false.
+
+Append to release_log.txt.
+
+5. generateReports()
+Iterate through arrays:
+
+Count inUse == true as “in rescue”.
+
+Count status "Ready" and "Released" per species.
+
+Append summary to report_monthly.txt.
+
+Display stats.
+
+6. Exit (“saveAnimalStatus()”)
+Overwrite rescue_animals.txt with current array contents for inUse == true.
